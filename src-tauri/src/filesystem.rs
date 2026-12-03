@@ -1331,7 +1331,11 @@ pub async fn git_merge(root: String, branch: String) -> Result<String, String> {
 /// 冲突文件整文件取一侧：side = "ours" | "theirs"，取该侧内容并暂存（标记已解决）。
 #[tauri::command]
 pub async fn git_resolve_side(root: String, path: String, side: String) -> Result<String, String> {
-    let flag = if side == "theirs" { "--theirs" } else { "--ours" };
+    let flag = if side == "theirs" {
+        "--theirs"
+    } else {
+        "--ours"
+    };
     tokio::task::spawn_blocking(move || {
         run_git(&root, &["checkout", flag, "--", &path])?;
         run_git(&root, &["add", "--", &path])

@@ -1,5 +1,5 @@
 //! GitHub REST API 集成：用用户配置的 token 直接在应用内创建/查看 PR 与 Issue。
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 const API: &str = "https://api.github.com";
@@ -137,9 +137,8 @@ pub async fn github_list_prs(
         .unwrap_or_default())
 }
 
-/// 创建 Pull Request。
-#[tauri::command]
-pub async fn github_create_pr(
+#[derive(Deserialize)]
+pub struct CreatePrRequest {
     token: String,
     owner: String,
     repo: String,
@@ -148,7 +147,21 @@ pub async fn github_create_pr(
     base: String,
     body: Option<String>,
     draft: Option<bool>,
-) -> Result<PrItem, String> {
+}
+
+/// 创建 Pull Request。
+#[tauri::command]
+pub async fn github_create_pr(request: CreatePrRequest) -> Result<PrItem, String> {
+    let CreatePrRequest {
+        token,
+        owner,
+        repo,
+        title,
+        head,
+        base,
+        body,
+        draft,
+    } = request;
     require_token(&token)?;
     let payload = json!({
         "title": title,
@@ -236,6 +249,11 @@ pub async fn github_create_issue(
 ) -> Result<IssueItem, String> {
     require_token(&token)?;
     let payload = json!({ "title": title, "body": body.unwrap_or_default() });
-    let data = api_post(&token, &format!("/repos/{}/{}/issues", owner, repo), payload).await?;
+    let data = api_post(
+        &token,
+        &format!("/repos/{}/{}/issues", owner, repo),
+        payload,
+    )
+    .await?;
     Ok(issue_from(&data))
 }

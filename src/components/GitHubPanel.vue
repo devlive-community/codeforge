@@ -163,9 +163,11 @@ const submit = async () => {
   try {
     if (tab.value === 'pr') {
       const pr = await invoke<any>('github_create_pr', {
-        token: token.value, owner: props.owner, repo: props.repo,
-        title: form.title.trim(), head: props.branch, base: form.base.trim() || 'main',
-        body: form.body, draft: form.draft
+        request: {
+          token: token.value, owner: props.owner, repo: props.repo,
+          title: form.title.trim(), head: props.branch, base: form.base.trim() || 'main',
+          body: form.body, draft: form.draft
+        }
       })
       items.value = [pr, ...items.value]
       toast.success(t('gh.prCreated', {n: pr.number}))
