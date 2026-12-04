@@ -19,6 +19,7 @@ mod execution;
 mod filesystem;
 mod font;
 mod geo;
+mod github;
 mod gitignore_templates;
 mod kv;
 mod logger;
@@ -73,13 +74,14 @@ use crate::filesystem::{
     git_log, git_log_file, git_merge, git_op_abort, git_op_continue, git_op_skip, git_op_state,
     git_permalink, git_pull, git_pull_rebase, git_push, git_push_force, git_push_tags,
     git_rebase_interactive, git_reflog, git_remote_add, git_remote_branches, git_remote_remove,
-    git_remotes, git_reset, git_restore_file, git_revert, git_set_identity, git_set_signing,
-    git_set_upstream, git_show, git_stage, git_staged_diff, git_stash_apply, git_stash_drop,
-    git_stash_list, git_stash_pop, git_stash_push, git_stash_show, git_status, git_submodule_sync,
-    git_submodule_update, git_submodules, git_tag_create, git_tag_delete, git_tags, git_unstage,
-    git_worktree_add, git_worktree_prune, git_worktree_remove, git_worktrees, list_files,
-    read_directory_tree, read_file_lines, read_file_text, rename_path, replace_in_files,
-    resolve_editorconfig, reveal_path, search_in_files, watch_directory, write_file_text,
+    git_remotes, git_reset, git_resolve_side, git_restore_file, git_revert, git_set_identity,
+    git_set_signing, git_set_upstream, git_show, git_stage, git_staged_diff, git_stash_apply,
+    git_stash_drop, git_stash_list, git_stash_pop, git_stash_push, git_stash_show, git_status,
+    git_submodule_sync, git_submodule_update, git_submodules, git_tag_create, git_tag_delete,
+    git_tags, git_unstage, git_worktree_add, git_worktree_prune, git_worktree_remove,
+    git_worktrees, list_files, read_directory_tree, read_file_lines, read_file_text, rename_path,
+    replace_in_files, resolve_editorconfig, reveal_path, search_in_files, watch_directory,
+    write_file_text,
 };
 use crate::gitignore_templates::{
     GitignoreStore, gitignore_template_delete, gitignore_template_save, gitignore_templates_list,
@@ -256,6 +258,12 @@ fn main() {
             git_remote_branches,
             git_checkout_track,
             git_merge,
+            git_resolve_side,
+            github::github_list_prs,
+            github::github_create_pr,
+            github::github_repo_branches,
+            github::github_list_issues,
+            github::github_create_issue,
             git_blame,
             git_file_head,
             git_log,
